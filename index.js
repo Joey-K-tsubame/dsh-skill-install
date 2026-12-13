@@ -842,7 +842,7 @@ export function apply(ctx) {
     return value !== null && typeof value === 'object' ? value : {}
   }
   function registerRoute(path, handler) {
-    ctx.effect(() => webServer.register({ kind: 'exact', path, handler }), `skill-install: ${path}`)
+    ctx.effect(() => webServer.register({ kind: 'exact', path, auth: 'required', handler }), `skill-install: ${path}`)
   }
   /** 只读路由：GET，query 传参。 */
   function routeRead(path, fn) {
