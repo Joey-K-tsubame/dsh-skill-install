@@ -76,6 +76,25 @@ export function apply(ctx) {
     if (p.startsWith('~/') || p.startsWith('~\\')) return join(homedir(), p.slice(2))
     return p
   }
+  /**
+   * Main directory of a workspace on both host shapes:
+   *  - DSH 0.4: Workspace owns an environment; the directory is
+   *    registry.environments.mainDirectory(w.defaultEnvironmentId) (w.path is gone);
+   *  - DSH 0.2/0.3: the workspace itself carries `path`.
+   */
+  function workspaceDirectory(registry, w) {
+    if (typeof w?.path === 'string' && w.path !== '') return w.path
+    const environments = registry?.environments
+    if (environments && typeof environments.mainDirectory === 'function' && typeof w?.defaultEnvironmentId === 'string') {
+      try {
+        const dir = environments.mainDirectory(w.defaultEnvironmentId)
+        if (typeof dir === 'string' && dir !== '') return dir
+      } catch {
+        /* fall through to the legacy field names below */
+      }
+    }
+    return [w?.cwd, w?.dir, w?.root, w?.directory].find((v) => typeof v === 'string' && v !== '') ?? ''
+  }
   /** 宿主工作区（项目）= 绝对目录；拿不到注册表时返回空数组，UI 只剩全局与自定义。 */
   function listWorkspaces() {
     const registry = workspaceRegistry
@@ -88,7 +107,7 @@ export function apply(ctx) {
     }
     if (!Array.isArray(rows)) return []
     return rows.map((w) => {
-      const path = [w?.path, w?.cwd, w?.dir, w?.root, w?.directory].find((v) => typeof v === 'string' && v !== '') ?? ''
+      const path = workspaceDirectory(registry, w)
       if (path === '') return null
       return {
         id: String(w?.id ?? path),

@@ -1,6 +1,6 @@
 {
   "name": "dsh-skill-install",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "DeepSeek Harness 技能安装器：按名字搜索或直接输入 GitHub 仓库地址，列出仓库中的 SKILL.md 技能，勾选后安装到全局 / 某个工作区 / 自定义目录，与内置 skill-filesystem 联动，装完即时生效。",
   "type": "module",
   "main": "index.js",
@@ -36,14 +36,15 @@
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.0-rc.2-0 <0.4.0-0"
+    "dsh": ">=0.2.0-rc.2-0 <0.5.0-0"
   },
   "dsh": {
     "manifestVersion": 1,
     "compatibility": {
       "dshReleases": {
         "0.2.1-rc.2": "compatible",
-        "0.3.0-rc.1": "compatible"
+        "0.3.0-rc.1": "compatible",
+        "0.4.0-rc.1": "compatible"
       }
     },
     "bundle": {
